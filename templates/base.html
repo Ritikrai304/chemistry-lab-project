@@ -3,21 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="XR Chemistry Lab - immersive extended reality chemistry education and virtual lab experiences.">
+    <meta name="theme-color" content="#0a0a0a">
     <title>{% block title %}XR Chemistry Lab{% endblock %}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link href="{{ url_for('static', filename='css/chemistry-style.css') }}" rel="stylesheet">
     <link href="{{ url_for('static', filename='css/modern-hero.css') }}" rel="stylesheet">
+    {% block head_extra %}{% endblock %}
 </head>
 <body>
     <!-- Chemistry Navigation -->
-    <nav class="navbar navbar-expand-lg fixed-top">
+    <nav class="navbar navbar-expand-lg fixed-top navbar-dark" data-bs-theme="dark">
         <div class="container">
             <a class="navbar-brand" href="{{ url_for('index') }}">
                 <i class="fas fa-atom"></i>XR Chemistry Lab
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
@@ -32,7 +35,7 @@
                         <a class="nav-link" href="{{ url_for('download') }}">Download</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('documentation') }}">Gallery</a>
+                        <a class="nav-link" href="{{ url_for('documentation') }}">Documentation</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="{{ url_for('about') }}">About Us</a>
@@ -65,7 +68,7 @@
     </main>
 
     <!-- Professional Footer -->
-    <footer class="professional-footer">
+    <footer class="chemistry-footer">
         <div class="container">
             <div class="row">
                 <div class="col-md-4 footer-section">
@@ -103,12 +106,13 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 XR Chemistry Lab. All rights reserved. | Made with ❤️ for education</p>
+                <p>&copy; 2024 XR Chemistry Lab. All rights reserved. | Made  for education</p>
             </div>
         </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
     <script src="{{ url_for('static', filename='js/chemistry-animations.js') }}"></script>
     {% block scripts %}{% endblock %}
 </body>
