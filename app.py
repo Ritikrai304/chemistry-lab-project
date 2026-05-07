@@ -98,6 +98,10 @@ def features():
 def download():
     return render_template('download.html', downloads=downloads)
 
+@app.route('/virtual-lab')
+def virtual_lab():
+    return render_template('virtual_lab.html')
+
 @app.route('/demos')
 def demos():
     return render_template('demos.html', experiments=experiments_demo)

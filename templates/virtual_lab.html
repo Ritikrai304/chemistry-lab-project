@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Virtual Lab - XR Chemistry Lab{% endblock %}
+
+{% block head_extra %}
+<!-- A-Frame Library for 3D/VR in Browser -->
+<script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+<style>
+    .a-canvas {
+        position: relative !important;
+        width: 100% !important;
+        height: 500px !important;
+        border-radius: 15px;
+    }
+    #web-lab-container {
+        position: relative;
+        height: 500px;
+        background: #000;
+        border-radius: 15px;
+        overflow: hidden;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="container text-center">
+        <h1 class="hero-title">XR Lab: Web Edition</h1>
+        <p class="hero-subtitle">Your Unity project, running directly in the browser.</p>
+    </div>
+</section>
+
+<section class="py-5 bg-dark text-white">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="emulator-container p-4 rounded shadow-lg" style="background: #1a1a1a; border: 2px solid #333;">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3 class="text-primary mb-0"><i class="fas fa-vr-cardboard me-2"></i>Unity WebGL Player</h3>
+                        <span class="badge bg-primary">Ready for Integration</span>
+                    </div>
+                    
+                    <div id="unity-container" class="ratio ratio-16x9 mb-4" style="background: #000; display: flex; align-items: center; justify-content: center; border: 1px solid #444;">
+                        <!-- This is where the Unity build will load -->
+                        <div class="text-center p-5" id="unity-loader">
+                            <div class="spinner-border text-primary mb-3" role="status"></div>
+                            <h4>Waiting for Unity Build...</h4>
+                            <p class="text-muted">I have set up an **Auto-Builder** for you. Once the GitHub Action finishes, your project will appear here.</p>
+                            <a href="https://github.com/shubhmrj/XR-Chemistry-Lab/actions" target="_blank" class="btn btn-outline-primary mt-3">
+                                <i class="fas fa-tasks me-2"></i>Check Build Status
+                            </a>
+                        </div>
+                        <iframe id="unity-iframe" src="" style="display:none; border:none; width:100%; height:100%;"></iframe>
+                    </div>
+
+                    <div class="card bg-secondary bg-opacity-10 border-0">
+                        <div class="card-body">
+                            <h5><i class="fas fa-magic me-2 text-warning"></i> How it works:</h5>
+                            <ol class="text-muted mb-0">
+                                <li><strong>Auto-Build:</strong> Maine aapke Unity project mein ek workflow daal diya hai jo apne aap WebGL build banayega.</li>
+                                <li><strong>No Limits:</strong> Yeh browser mein native chalega, isliye koi time limit nahi hogi.</li>
+                                <li><strong>GitHub Hosting:</strong> Build hone ke baad, aapka project GitHub Pages par live ho jayega.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Once the build is live, you can set the iframe src to the GitHub Pages URL
+    // Example: document.getElementById('unity-iframe').src = "https://shubhmrj.github.io/XR-Chemistry-Lab/";
+</script>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="professional-card h-100">
+                    <h5 class="card-title"><i class="fas fa-rocket me-2"></i>Quick Setup</h5>
+                    <p class="card-text text-muted">Upload the APK to Appetize.io, and you can test all the chemistry experiments immediately without any installation.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="professional-card h-100">
+                    <h5 class="card-title"><i class="fas fa-mouse-pointer me-2"></i>Web Controls</h5>
+                    <p class="card-text text-muted">Use your mouse to simulate touch gestures. Pinch and grab actions are mapped to specific mouse movements in the emulator.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="professional-card h-100">
+                    <h5 class="card-title"><i class="fas fa-vr-cardboard me-2"></i>Full XR Mode</h5>
+                    <p class="card-text text-muted">If you have a WebXR compatible browser and headset, some experiments can be viewed in 3D directly.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
