@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="XR Chemistry Lab - Virtual Laboratory Experience">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>Virtual Lab - XR Chemistry Lab</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="static/css/chemistry-style.css" rel="stylesheet">
+    <link href="static/css/modern-hero.css" rel="stylesheet">
+    <!-- A-Frame Library for 3D/VR in Browser -->
+    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+    <style>
+        .a-canvas {
+            position: relative !important;
+            width: 100% !important;
+            height: 500px !important;
+            border-radius: 15px;
+        }
+        #web-lab-container {
+            position: relative;
+            height: 500px;
+            background: #000;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <!-- Chemistry Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-dark" data-bs-theme="dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-atom"></i>XR Chemistry Lab
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="virtual_lab.html">Virtual Lab</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero-section">
+            <div class="container text-center">
+                <h1 class="hero-title">Interactive Web Lab</h1>
+                <p class="hero-subtitle">Native 3D experience - No Emulator needed, No Limits!</p>
+            </div>
+        </section>
+
+        <section class="py-5 bg-dark text-white">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <div class="emulator-container p-4 rounded shadow-lg" style="background: #1a1a1a; border: 2px solid #333;">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <h3 class="text-primary mb-0"><i class="fas fa-flask me-2"></i>3D Web Laboratory</h3>
+                                <span class="badge bg-success">Live & Unlimited</span>
+                            </div>
+                            
+                            <!-- A-Frame Scene -->
+                            <div id="web-lab-container">
+                                <a-scene embedded style="height: 500px; width: 100%;">
+                                    <!-- Sky / Background -->
+                                    <a-sky color="#0a0a0a"></a-sky>
+                                    
+                                    <!-- Lab Floor -->
+                                    <a-plane position="0 0 -4" rotation="-90 0 0" width="10" height="10" color="#222"></a-plane>
+                                    
+                                    <!-- Lab Table -->
+                                    <a-box position="0 0.5 -3" width="4" height="1" depth="2" color="#444"></a-box>
+                                    
+                                    <!-- Beaker 1 (Blue Liquid) -->
+                                    <a-cylinder position="-0.8 1.2 -2.8" radius="0.2" height="0.5" color="#007bff" opacity="0.7">
+                                        <a-cylinder radius="0.21" height="0.51" color="#fff" wireframe="true"></a-cylinder>
+                                    </a-cylinder>
+                                    
+                                    <!-- Beaker 2 (Red Liquid) -->
+                                    <a-cylinder position="0.8 1.2 -2.8" radius="0.2" height="0.5" color="#dc3545" opacity="0.7">
+                                        <a-cylinder radius="0.21" height="0.51" color="#fff" wireframe="true"></a-cylinder>
+                                    </a-cylinder>
+                                    
+                                    <!-- Bunsen Burner -->
+                                    <a-cone position="0 1.1 -3.2" radius-bottom="0.15" radius-top="0.05" height="0.3" color="#666">
+                                        <!-- Flame -->
+                                        <a-sphere position="0 0.2 0" radius="0.05" color="#ff6b35" animation="property: scale; to: 1.2 1.5 1.2; dir: alternate; dur: 500; loop: true"></a-sphere>
+                                    </a-cone>
+
+                                    <!-- Camera + Cursor -->
+                                    <a-entity camera look-controls position="0 1.6 0">
+                                        <a-cursor color="#ff6b35"></a-cursor>
+                                    </a-entity>
+                                    
+                                    <!-- Instructions -->
+                                    <a-text value="Use WASD to move, Mouse to look around" position="-1.5 2.5 -3" color="#fff" width="4"></a-text>
+                                </a-scene>
+                            </div>
+
+                            <div class="mt-4 p-3 bg-opacity-10 bg-primary rounded border border-primary border-opacity-25">
+                                <h5><i class="fas fa-lightbulb me-2 text-warning"></i>Web Access Status</h5>
+                                <p class="text-muted">Since we are hosting on GitHub Pages, this native 3D environment allows you to explore the lab directly in your browser without any limitations.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="chemistry-footer">
+        <div class="container text-center">
+            <p>&copy; 2024 XR Chemistry Lab. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
